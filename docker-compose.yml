@@ -1,0 +1,34 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks: [portal-net]
+
+  api:
+    build: ./server
+    restart: unless-stopped
+    env_file: ./server/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/job_portal
+      CLIENT_ORIGIN: http://localhost:5173
+    ports: ["5001:5000"]
+    volumes:
+      - resume_data:/app/uploads
+    depends_on: [mongo]
+    networks: [portal-net]
+
+  web:
+    build: ./client
+    restart: unless-stopped
+    ports: ["5173:80"]
+    depends_on: [api]
+    networks: [portal-net]
+
+volumes:
+  mongo_data:
+  resume_data:
+
+networks:
+  portal-net:

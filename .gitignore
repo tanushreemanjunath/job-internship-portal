@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+uploads/*
+!uploads/.gitkeep
+coverage/
+.sonar/
+.DS_Store
+
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
